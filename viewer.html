@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>PDF Viewer</h2>
+
+<iframe id="frame" width="100%" height="600px"></iframe>
+
+<script>
+if (localStorage.getItem("auth") !== "yes") {
+  window.location.href = "index.html";
+}
+
+let file = localStorage.getItem("pdf");
+document.getElementById("frame").src = "pdfs/" + file;
+</script>
+
+</body>
+</html>
